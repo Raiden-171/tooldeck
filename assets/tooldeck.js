@@ -777,7 +777,74 @@ TOOLS['csv-to-json'] = function (app) {
   ioTool(app, { rows: 10, opts: [field(t('ui.delimiter'), d), hd], actions: [{ label: t('ui.convert'), run: function (s) { return core.csvToJson(s, d.value, hd.box.checked); } }] });
 };
 
+// Samples per format: [reference, translation]. Each shows a missing key, an extra key and a placeholder mismatch.
+var LG_SAMPLES = {
+  json: ['{\n  "greeting": "Hello {name}",\n  "items": "{count, plural, one {# item} other {# items}}",\n  "bye": "Bye"\n}', '{\n  "greeting": "Hola",\n  "items": "{count, plural, one {# elemento} other {# elementos}}",\n  "extra": "x"\n}'],
+  arb: ['{\n  "@@locale": "en",\n  "greeting": "Hello {name}",\n  "@greeting": { "placeholders": { "name": {} } },\n  "bye": "Bye"\n}', '{\n  "@@locale": "es",\n  "greeting": "Hola",\n  "extra": "x"\n}'],
+  po: ['msgid "greeting"\nmsgstr "Hello %s"\n\nmsgid "bye"\nmsgstr "Bye"\n', 'msgid "greeting"\nmsgstr "Hola"\n\nmsgid "extra"\nmsgstr "x"\n'],
+  xml: ['<resources>\n  <string name="greeting">Hello %1$s</string>\n  <string name="bye">Bye</string>\n</resources>', '<resources>\n  <string name="greeting">Hola</string>\n  <string name="extra">x</string>\n</resources>'],
+  strings: ['"greeting" = "Hello %@";\n"bye" = "Bye";\n', '"greeting" = "Hola";\n"extra" = "x";\n'],
+  yaml: ['en:\n  greeting: "Hello %{name}"\n  bye: Bye\n', 'es:\n  greeting: Hola\n  extra: x\n']
+};
+var LG_GROUPS = [['parse-error', 'ui.parse_errors'], ['missing-key', 'ui.missing_keys'], ['placeholder-mismatch', 'ui.placeholder_mismatch'], ['icu-syntax', 'ui.icu_errors'],
+  ['extra-key', 'ui.extra_keys'], ['empty-value', 'ui.empty_values'], ['whitespace-diff', 'ui.whitespace_diff'], ['untranslated', 'ui.untranslated']];
+// Runs the LocaleGuard engine on two texts. Returns {code: [{key, line, side, detail}]}.
+core.lgCheck = function (E, format, refText, trText) {
+  var out = {}, add = function (code, item) { (out[code] = out[code] || []).push(item); };
+  var base = E.parse(format, refText), tr = E.parse(format, trText);
+  base.errors.forEach(function (e) { add('parse-error', { key: '', line: e.line, side: 'ref', detail: e.message }); });
+  tr.errors.forEach(function (e) { add('parse-error', { key: '', line: e.line, side: 'tr', detail: e.message }); });
+  if (base.errors.length || tr.errors.length) return out;
+  E.checkFile(base, format).forEach(function (i) { add(i.code, { key: i.key, line: i.line, side: 'ref', detail: i.params[1] }); });
+  E.compare(base, tr, { format: format, locale: '' }).forEach(function (i) {
+    var none = function (s) { return s === 'none' ? '∅' : s; }; // engine writes English "none" for no placeholders
+    var d = i.code === 'placeholder-mismatch' ? none(i.params[1]) + ' → ' + none(i.params[2]) : (i.code === 'icu-syntax' ? i.params[1] : '');
+    add(i.code, { key: i.key, line: i.code === 'missing-key' ? 0 : i.line, side: i.code === 'missing-key' ? 'ref' : 'tr', detail: d });
+  });
+  return out;
+};
+
 TOOLS['i18n-key-checker'] = function (app) {
+  var E = window.LGEngine;
+  if (!E) return TOOLS['i18n-key-checker-basic'](app);
+  var fmt = h('select', {}, [['json', 'JSON (.json)'], ['arb', 'Flutter ARB (.arb)'], ['po', 'gettext PO (.po)'], ['xml', 'Android strings.xml'], ['strings', 'iOS / macOS .strings'], ['yaml', 'YAML (.yml)']]
+    .map(function (x) { return h('option', { value: x[0], text: x[1] }); }));
+  var a = area(false, 10), b = area(false, 10), res = h('div', { class: 'matches', role: 'region', 'aria-live': 'polite' }), err = errBox();
+  var cur = 'json';
+  a.value = LG_SAMPLES.json[0]; b.value = LG_SAMPLES.json[1];
+  fmt.addEventListener('change', function () {
+    // Swap in the new format's sample only where the user has not edited the old one.
+    if (a.value === LG_SAMPLES[cur][0]) a.value = LG_SAMPLES[fmt.value][0];
+    if (b.value === LG_SAMPLES[cur][1]) b.value = LG_SAMPLES[fmt.value][1];
+    cur = fmt.value; res.textContent = ''; err.textContent = '';
+  });
+  function run() {
+    err.textContent = ''; res.textContent = '';
+    try {
+      var r = core.lgCheck(E, fmt.value, a.value, b.value), any = false;
+      LG_GROUPS.forEach(function (g) {
+        var list = r[g[0]]; if (!list || !list.length) return; any = true;
+        res.append(h('h3', { text: t(g[1]) + ' (' + list.length + ')' }));
+        var ul = h('ul');
+        list.forEach(function (it) {
+          var li = h('li');
+          if (it.key) li.append(h('code', { text: it.key }));
+          var bits = [];
+          if (it.line) bits.push((it.side === 'ref' ? t('ui.ref_short') : t('ui.tr_short')) + ' ' + t('ui.line') + ' ' + it.line);
+          if (it.detail) bits.push(it.detail);
+          if (bits.length) li.append(document.createTextNode((it.key ? ' · ' : '') + bits.join(' · ')));
+          ul.append(li);
+        });
+        res.append(ul);
+      });
+      if (!any) res.append(h('p', { class: 'ok', text: t('ui.all_match') }));
+    } catch (e) { err.textContent = t('ui.invalid') + ': ' + e.message; }
+  }
+  app.append(row(field(t('ui.file_format'), fmt)), row(field(t('ui.ref_file'), a), field(t('ui.tr_file'), b)), row(btn(t('ui.check'), run, 'primary')), err, res);
+};
+
+// Fallback when the engine script is unavailable: JSON-only check.
+TOOLS['i18n-key-checker-basic'] = function (app) {
   var a = area(false, 10), b = area(false, 10), res = h('div', { class: 'matches', role: 'region', 'aria-live': 'polite' }), err = errBox();
   a.value = '{\n  "greeting": "Hello {name}",\n  "bye": "Bye"\n}';
   b.value = '{\n  "greeting": "Hola",\n  "extra": "x"\n}';
@@ -797,6 +864,7 @@ TOOLS['i18n-key-checker'] = function (app) {
 };
 
 TD.tools = TOOLS;
+TD.lgSamples = LG_SAMPLES;
 TD.mount = function (slug, el, dict) { I18N = dict || {}; TOOLS[slug](el); };
 TD.init = function () {
   var app = document.getElementById('app');
