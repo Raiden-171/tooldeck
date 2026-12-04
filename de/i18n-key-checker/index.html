@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>i18n JSON Schl&#252;ssel vergleichen - fehlende Texte</title>
+<meta name="description" content="Zwei &#220;bersetzungs-JSON-Dateien vergleichen: fehlende und zus&#228;tzliche Schl&#252;ssel, leere Werte und Platzhalter-Abweichungen finden." />
+<link rel="canonical" href="https://raiden-171.github.io/tooldeck/de/i18n-key-checker/" />
+<link rel="alternate" hreflang="en" href="https://raiden-171.github.io/tooldeck/i18n-key-checker/" />
+<link rel="alternate" hreflang="es" href="https://raiden-171.github.io/tooldeck/es/i18n-key-checker/" />
+<link rel="alternate" hreflang="pt" href="https://raiden-171.github.io/tooldeck/pt/i18n-key-checker/" />
+<link rel="alternate" hreflang="fr" href="https://raiden-171.github.io/tooldeck/fr/i18n-key-checker/" />
+<link rel="alternate" hreflang="de" href="https://raiden-171.github.io/tooldeck/de/i18n-key-checker/" />
+<link rel="alternate" hreflang="ja" href="https://raiden-171.github.io/tooldeck/ja/i18n-key-checker/" />
+<link rel="alternate" hreflang="ko" href="https://raiden-171.github.io/tooldeck/ko/i18n-key-checker/" />
+<link rel="alternate" hreflang="zh" href="https://raiden-171.github.io/tooldeck/zh/i18n-key-checker/" />
+<link rel="alternate" hreflang="ru" href="https://raiden-171.github.io/tooldeck/ru/i18n-key-checker/" />
+<link rel="alternate" hreflang="hi" href="https://raiden-171.github.io/tooldeck/hi/i18n-key-checker/" />
+<link rel="alternate" hreflang="ar" href="https://raiden-171.github.io/tooldeck/ar/i18n-key-checker/" />
+<link rel="alternate" hreflang="tr" href="https://raiden-171.github.io/tooldeck/tr/i18n-key-checker/" />
+<link rel="alternate" hreflang="id" href="https://raiden-171.github.io/tooldeck/id/i18n-key-checker/" />
+<link rel="alternate" hreflang="x-default" href="https://raiden-171.github.io/tooldeck/i18n-key-checker/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ToolDeck" />
+<meta property="og:title" content="i18n JSON Schl&#252;ssel vergleichen - fehlende Texte" />
+<meta property="og:description" content="Zwei &#220;bersetzungs-JSON-Dateien vergleichen: fehlende und zus&#228;tzliche Schl&#252;ssel, leere Werte und Platzhalter-Abweichungen finden." />
+<meta property="og:url" content="https://raiden-171.github.io/tooldeck/de/i18n-key-checker/" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary" />
+<link rel="stylesheet" href="../../assets/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"i18n-JSON-Schlüsselprüfer","description":"Zwei Übersetzungs-JSON-Dateien vergleichen: fehlende und zusätzliche Schlüssel, leere Werte und Platzhalter-Abweichungen finden.","url":"https://raiden-171.github.io/tooldeck/de/i18n-key-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was wird verglichen?","acceptedAnswer":{"@type":"Answer","text":"Die Schlüssel der Referenzdatei mit denen der Übersetzung, einschließlich verschachtelter Schlüssel in der Schreibweise a.b.c."}},{"@type":"Question","name":"Was ist eine Platzhalter-Abweichung?","acceptedAnswer":{"@type":"Answer","text":"Ein Wert, bei dem Variablen wie {name}, {{name}} oder %s zwischen Referenz und Übersetzung abweichen."}},{"@type":"Question","name":"Werden meine Dateien hochgeladen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Beide Dateien werden in Ihrem Browser verglichen."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../de/">ToolDeck</a>
+<nav class="langs" aria-label="Languages">
+<a href="../../i18n-key-checker/" hreflang="en" lang="en">English</a>
+<a href="../../es/i18n-key-checker/" hreflang="es" lang="es">Espa&#241;ol</a>
+<a href="../../pt/i18n-key-checker/" hreflang="pt" lang="pt">Portugu&#234;s</a>
+<a href="../../fr/i18n-key-checker/" hreflang="fr" lang="fr">Fran&#231;ais</a>
+<a href="../../de/i18n-key-checker/" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+<a href="../../ja/i18n-key-checker/" hreflang="ja" lang="ja">日本語</a>
+<a href="../../ko/i18n-key-checker/" hreflang="ko" lang="ko">한국어</a>
+<a href="../../zh/i18n-key-checker/" hreflang="zh" lang="zh">中文</a>
+<a href="../../ru/i18n-key-checker/" hreflang="ru" lang="ru">Русский</a>
+<a href="../../hi/i18n-key-checker/" hreflang="hi" lang="hi">हिन्दी</a>
+<a href="../../ar/i18n-key-checker/" hreflang="ar" lang="ar">العربية</a>
+<a href="../../tr/i18n-key-checker/" hreflang="tr" lang="tr">T&#252;rk&#231;e</a>
+<a href="../../id/i18n-key-checker/" hreflang="id" lang="id">Indonesia</a>
+</nav></div></header>
+<main class="wrap">
+<h1>i18n-JSON-Schl&#252;sselpr&#252;fer</h1><p class="tool-desc">Zwei &#220;bersetzungs-JSON-Dateien vergleichen: fehlende und zus&#228;tzliche Schl&#252;ssel, leere Werte und Platzhalter-Abweichungen finden.</p>
+<div id="app" data-tool="i18n-key-checker" data-i18n="{&quot;ui.input&quot;:&quot;Eingabe&quot;,&quot;ui.output&quot;:&quot;Ausgabe&quot;,&quot;ui.copy&quot;:&quot;Kopieren&quot;,&quot;ui.copied&quot;:&quot;Kopiert&quot;,&quot;ui.clear&quot;:&quot;Leeren&quot;,&quot;ui.generate&quot;:&quot;Erzeugen&quot;,&quot;ui.convert&quot;:&quot;Umwandeln&quot;,&quot;ui.result&quot;:&quot;Ergebnis&quot;,&quot;ui.invalid&quot;:&quot;Ung&#252;ltig&quot;,&quot;ui.format&quot;:&quot;Formatieren&quot;,&quot;ui.minify&quot;:&quot;Minimieren&quot;,&quot;ui.validate&quot;:&quot;Pr&#252;fen&quot;,&quot;ui.json_valid&quot;:&quot;G&#252;ltiges JSON&quot;,&quot;ui.encode&quot;:&quot;Kodieren&quot;,&quot;ui.decode&quot;:&quot;Dekodieren&quot;,&quot;ui.url_safe&quot;:&quot;URL-sicher&quot;,&quot;ui.keep_url&quot;:&quot;URL-Zeichen behalten (: / ? \u0026 =)&quot;,&quot;ui.number&quot;:&quot;Anzahl&quot;,&quot;ui.uppercase&quot;:&quot;Gro&#223;buchstaben&quot;,&quot;ui.lowercase&quot;:&quot;Kleinbuchstaben&quot;,&quot;ui.digits&quot;:&quot;Ziffern&quot;,&quot;ui.symbols&quot;:&quot;Sonderzeichen&quot;,&quot;ui.hyphens&quot;:&quot;Bindestriche&quot;,&quot;ui.length&quot;:&quot;L&#228;nge&quot;,&quot;ui.entropy&quot;:&quot;Entropie (Bit)&quot;,&quot;ui.words&quot;:&quot;W&#246;rter&quot;,&quot;ui.characters&quot;:&quot;Zeichen&quot;,&quot;ui.characters_no_spaces&quot;:&quot;Zeichen (ohne Leerzeichen)&quot;,&quot;ui.lines&quot;:&quot;Zeilen&quot;,&quot;ui.sentences&quot;:&quot;S&#228;tze&quot;,&quot;ui.paragraphs&quot;:&quot;Abs&#228;tze&quot;,&quot;ui.reading_time&quot;:&quot;Lesezeit&quot;,&quot;ui.minutes_abbr&quot;:&quot;Min.&quot;,&quot;ui.upper_case&quot;:&quot;GROSSBUCHSTABEN&quot;,&quot;ui.lower_case&quot;:&quot;kleinbuchstaben&quot;,&quot;ui.title_case&quot;:&quot;Titelschreibung&quot;,&quot;ui.sentence_case&quot;:&quot;Satzschreibung&quot;,&quot;ui.camel_case&quot;:&quot;camelCase&quot;,&quot;ui.pascal_case&quot;:&quot;PascalCase&quot;,&quot;ui.snake_case&quot;:&quot;snake_case&quot;,&quot;ui.kebab_case&quot;:&quot;kebab-case&quot;,&quot;ui.text_a&quot;:&quot;Text A&quot;,&quot;ui.text_b&quot;:&quot;Text B&quot;,&quot;ui.compare&quot;:&quot;Vergleichen&quot;,&quot;ui.added&quot;:&quot;Hinzugef&#252;gt&quot;,&quot;ui.removed&quot;:&quot;Entfernt&quot;,&quot;ui.no_diff&quot;:&quot;Keine Unterschiede&quot;,&quot;ui.pattern&quot;:&quot;Muster&quot;,&quot;ui.flags&quot;:&quot;Flags&quot;,&quot;ui.test_text&quot;:&quot;Testtext&quot;,&quot;ui.matches&quot;:&quot;Treffer&quot;,&quot;ui.no_matches&quot;:&quot;Keine Treffer&quot;,&quot;ui.group&quot;:&quot;Gruppe&quot;,&quot;ui.timestamp&quot;:&quot;Timestamp&quot;,&quot;ui.now&quot;:&quot;Jetzt&quot;,&quot;ui.local_time&quot;:&quot;Ortszeit&quot;,&quot;ui.utc_time&quot;:&quot;UTC&quot;,&quot;ui.date_time&quot;:&quot;Datum und Uhrzeit&quot;,&quot;ui.ts_seconds&quot;:&quot;Timestamp (Sekunden)&quot;,&quot;ui.ts_millis&quot;:&quot;Timestamp (Millisekunden)&quot;,&quot;ui.ts_to_date&quot;:&quot;Timestamp in Datum&quot;,&quot;ui.date_to_ts&quot;:&quot;Datum in Timestamp&quot;,&quot;ui.pick_color&quot;:&quot;Farbe w&#228;hlen&quot;,&quot;ui.qr_text&quot;:&quot;Text oder Link&quot;,&quot;ui.download_svg&quot;:&quot;SVG herunterladen&quot;,&quot;ui.too_long&quot;:&quot;Text zu lang (maximal {n} Bytes)&quot;,&quot;ui.pct_of&quot;:&quot;X % von Y&quot;,&quot;ui.pct_is&quot;:&quot;X ist wie viel % von Y&quot;,&quot;ui.pct_change&quot;:&quot;% &#196;nderung von X auf Y&quot;,&quot;ui.category&quot;:&quot;Kategorie&quot;,&quot;ui.cat_length&quot;:&quot;L&#228;nge&quot;,&quot;ui.cat_weight&quot;:&quot;Gewicht&quot;,&quot;ui.cat_temperature&quot;:&quot;Temperatur&quot;,&quot;ui.from&quot;:&quot;Von&quot;,&quot;ui.to&quot;:&quot;Nach&quot;,&quot;ui.value&quot;:&quot;Wert&quot;,&quot;ui.from_zone&quot;:&quot;Ausgangs-Zeitzone&quot;,&quot;ui.to_zone&quot;:&quot;Ziel-Zeitzone&quot;,&quot;ui.start_date&quot;:&quot;Startdatum&quot;,&quot;ui.end_date&quot;:&quot;Enddatum&quot;,&quot;ui.today&quot;:&quot;Heute&quot;,&quot;ui.years&quot;:&quot;Jahre&quot;,&quot;ui.months&quot;:&quot;Monate&quot;,&quot;ui.days&quot;:&quot;Tage&quot;,&quot;ui.total_days&quot;:&quot;Tage insgesamt&quot;,&quot;ui.delimiter&quot;:&quot;Trennzeichen&quot;,&quot;ui.first_row_header&quot;:&quot;Erste Zeile ist Kopfzeile&quot;,&quot;ui.json_a&quot;:&quot;Referenz-JSON (z. B. en.json)&quot;,&quot;ui.json_b&quot;:&quot;&#220;bersetzungs-JSON&quot;,&quot;ui.check&quot;:&quot;Pr&#252;fen&quot;,&quot;ui.missing_keys&quot;:&quot;Fehlende Schl&#252;ssel&quot;,&quot;ui.extra_keys&quot;:&quot;Zus&#228;tzliche Schl&#252;ssel&quot;,&quot;ui.empty_values&quot;:&quot;Leere Werte&quot;,&quot;ui.placeholder_mismatch&quot;:&quot;Platzhalter-Abweichung&quot;,&quot;ui.all_match&quot;:&quot;Alle Schl&#252;ssel stimmen &#252;berein&quot;}"></div>
+<p class="privline">Datenschutz: Dieses Tool l&#228;uft in Ihrem Browser. Nichts, was Sie eingeben, wird hochgeladen oder gespeichert.</p>
+<section><h2>H&#228;ufige Fragen</h2>
+<details><summary>Was wird verglichen?</summary><p>Die Schl&#252;ssel der Referenzdatei mit denen der &#220;bersetzung, einschlie&#223;lich verschachtelter Schl&#252;ssel in der Schreibweise a.b.c.</p></details>
+<details><summary>Was ist eine Platzhalter-Abweichung?</summary><p>Ein Wert, bei dem Variablen wie {name}, {{name}} oder %s zwischen Referenz und &#220;bersetzung abweichen.</p></details>
+<details><summary>Werden meine Dateien hochgeladen?</summary><p>Nein. Beide Dateien werden in Ihrem Browser verglichen.</p></details>
+</section>
+<p class="xsell">Speichern und nutzen Sie Ihre KI-Prompts wieder mit <a href="https://raiden-171.github.io/promptshelf/de/">PromptShelf</a>. Sollen wir das f&#252;r Sie erledigen? <a href="https://hamedgx.gumroad.com/">Unsere Dienstleistungen ansehen (Gumroad)</a></p>
+<nav aria-label="Weitere kostenlose Tools"><h2>Weitere kostenlose Tools</h2><ul class="more">
+<li><a href="../../de/json-formatter/">JSON-Formatierer und Validator</a></li>
+<li><a href="../../de/base64/">Base64-Kodierer und -Dekodierer</a></li>
+<li><a href="../../de/url-encode-decode/">URL-Kodierer und -Dekodierer</a></li>
+<li><a href="../../de/uuid-generator/">UUID-Generator</a></li>
+<li><a href="../../de/hash-generator/">Hash-Generator (SHA-1, SHA-256, SHA-512)</a></li>
+<li><a href="../../de/word-counter/">Wort- und Zeichenz&#228;hler</a></li>
+<li><a href="../../de/case-converter/">Gro&#223;-/Kleinschreibung umwandeln</a></li>
+<li><a href="../../de/lorem-ipsum/">Lorem-Ipsum-Generator</a></li>
+<li><a href="../../de/text-diff/">Textvergleich</a></li>
+<li><a href="../../de/regex-tester/">Regex-Tester</a></li>
+<li><a href="../../de/timestamp-converter/">Unix-Timestamp-Umwandler</a></li>
+<li><a href="../../de/color-converter/">Farbumrechner (HEX, RGB, HSL)</a></li>
+<li><a href="../../de/password-generator/">Passwort-Generator</a></li>
+<li><a href="../../de/qr-code-generator/">QR-Code-Generator</a></li>
+<li><a href="../../de/percentage-calculator/">Prozentrechner</a></li>
+<li><a href="../../de/unit-converter/">Einheitenumrechner</a></li>
+<li><a href="../../de/time-zone-converter/">Zeitzonenrechner</a></li>
+<li><a href="../../de/date-calculator/">Datumsdifferenz- und Altersrechner</a></li>
+<li><a href="../../de/csv-to-json/">CSV-in-JSON-Konverter</a></li>
+</ul></nav>
+</main>
+<footer class="wrap foot"><p><a href="../../de/">Startseite</a> &#183; <a href="../../de/privacy/">Datenschutz</a> &#183; ToolDeck - kostenlose Tools, verarbeitet in Ihrem Browser.</p></footer>
+<script src="../../assets/tooldeck.js"></script>
+</body></html>

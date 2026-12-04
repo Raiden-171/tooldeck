@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Comparar chaves JSON i18n - tradu&#231;&#245;es faltando</title>
+<meta name="description" content="Compare um JSON de tradu&#231;&#227;o de refer&#234;ncia com outro e encontre chaves faltando, chaves extras, valores vazios e vari&#225;veis divergentes." />
+<link rel="canonical" href="https://raiden-171.github.io/tooldeck/pt/i18n-key-checker/" />
+<link rel="alternate" hreflang="en" href="https://raiden-171.github.io/tooldeck/i18n-key-checker/" />
+<link rel="alternate" hreflang="es" href="https://raiden-171.github.io/tooldeck/es/i18n-key-checker/" />
+<link rel="alternate" hreflang="pt" href="https://raiden-171.github.io/tooldeck/pt/i18n-key-checker/" />
+<link rel="alternate" hreflang="fr" href="https://raiden-171.github.io/tooldeck/fr/i18n-key-checker/" />
+<link rel="alternate" hreflang="de" href="https://raiden-171.github.io/tooldeck/de/i18n-key-checker/" />
+<link rel="alternate" hreflang="ja" href="https://raiden-171.github.io/tooldeck/ja/i18n-key-checker/" />
+<link rel="alternate" hreflang="ko" href="https://raiden-171.github.io/tooldeck/ko/i18n-key-checker/" />
+<link rel="alternate" hreflang="zh" href="https://raiden-171.github.io/tooldeck/zh/i18n-key-checker/" />
+<link rel="alternate" hreflang="ru" href="https://raiden-171.github.io/tooldeck/ru/i18n-key-checker/" />
+<link rel="alternate" hreflang="hi" href="https://raiden-171.github.io/tooldeck/hi/i18n-key-checker/" />
+<link rel="alternate" hreflang="ar" href="https://raiden-171.github.io/tooldeck/ar/i18n-key-checker/" />
+<link rel="alternate" hreflang="tr" href="https://raiden-171.github.io/tooldeck/tr/i18n-key-checker/" />
+<link rel="alternate" hreflang="id" href="https://raiden-171.github.io/tooldeck/id/i18n-key-checker/" />
+<link rel="alternate" hreflang="x-default" href="https://raiden-171.github.io/tooldeck/i18n-key-checker/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ToolDeck" />
+<meta property="og:title" content="Comparar chaves JSON i18n - tradu&#231;&#245;es faltando" />
+<meta property="og:description" content="Compare um JSON de tradu&#231;&#227;o de refer&#234;ncia com outro e encontre chaves faltando, chaves extras, valores vazios e vari&#225;veis divergentes." />
+<meta property="og:url" content="https://raiden-171.github.io/tooldeck/pt/i18n-key-checker/" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary" />
+<link rel="stylesheet" href="../../assets/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Verificador de chaves JSON i18n","description":"Compare um JSON de tradução de referência com outro e encontre chaves faltando, chaves extras, valores vazios e variáveis divergentes.","url":"https://raiden-171.github.io/tooldeck/pt/i18n-key-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"pt","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O que ele compara?","acceptedAnswer":{"@type":"Answer","text":"As chaves do arquivo de referência com as da tradução, incluindo chaves aninhadas escritas como a.b.c."}},{"@type":"Question","name":"O que é divergência de variáveis?","acceptedAnswer":{"@type":"Answer","text":"Um valor em que variáveis como {name}, {{name}} ou %s diferem entre a referência e a tradução."}},{"@type":"Question","name":"Meus arquivos são enviados?","acceptedAnswer":{"@type":"Answer","text":"Não. Os dois arquivos são comparados no seu navegador."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../pt/">ToolDeck</a>
+<nav class="langs" aria-label="Languages">
+<a href="../../i18n-key-checker/" hreflang="en" lang="en">English</a>
+<a href="../../es/i18n-key-checker/" hreflang="es" lang="es">Espa&#241;ol</a>
+<a href="../../pt/i18n-key-checker/" hreflang="pt" lang="pt" aria-current="page">Portugu&#234;s</a>
+<a href="../../fr/i18n-key-checker/" hreflang="fr" lang="fr">Fran&#231;ais</a>
+<a href="../../de/i18n-key-checker/" hreflang="de" lang="de">Deutsch</a>
+<a href="../../ja/i18n-key-checker/" hreflang="ja" lang="ja">日本語</a>
+<a href="../../ko/i18n-key-checker/" hreflang="ko" lang="ko">한국어</a>
+<a href="../../zh/i18n-key-checker/" hreflang="zh" lang="zh">中文</a>
+<a href="../../ru/i18n-key-checker/" hreflang="ru" lang="ru">Русский</a>
+<a href="../../hi/i18n-key-checker/" hreflang="hi" lang="hi">हिन्दी</a>
+<a href="../../ar/i18n-key-checker/" hreflang="ar" lang="ar">العربية</a>
+<a href="../../tr/i18n-key-checker/" hreflang="tr" lang="tr">T&#252;rk&#231;e</a>
+<a href="../../id/i18n-key-checker/" hreflang="id" lang="id">Indonesia</a>
+</nav></div></header>
+<main class="wrap">
+<h1>Verificador de chaves JSON i18n</h1><p class="tool-desc">Compare um JSON de tradu&#231;&#227;o de refer&#234;ncia com outro e encontre chaves faltando, chaves extras, valores vazios e vari&#225;veis divergentes.</p>
+<div id="app" data-tool="i18n-key-checker" data-i18n="{&quot;ui.input&quot;:&quot;Entrada&quot;,&quot;ui.output&quot;:&quot;Sa&#237;da&quot;,&quot;ui.copy&quot;:&quot;Copiar&quot;,&quot;ui.copied&quot;:&quot;Copiado&quot;,&quot;ui.clear&quot;:&quot;Limpar&quot;,&quot;ui.generate&quot;:&quot;Gerar&quot;,&quot;ui.convert&quot;:&quot;Converter&quot;,&quot;ui.result&quot;:&quot;Resultado&quot;,&quot;ui.invalid&quot;:&quot;Inv&#225;lido&quot;,&quot;ui.format&quot;:&quot;Formatar&quot;,&quot;ui.minify&quot;:&quot;Minificar&quot;,&quot;ui.validate&quot;:&quot;Validar&quot;,&quot;ui.json_valid&quot;:&quot;JSON v&#225;lido&quot;,&quot;ui.encode&quot;:&quot;Codificar&quot;,&quot;ui.decode&quot;:&quot;Decodificar&quot;,&quot;ui.url_safe&quot;:&quot;Seguro para URL&quot;,&quot;ui.keep_url&quot;:&quot;Manter caracteres de URL (: / ? \u0026 =)&quot;,&quot;ui.number&quot;:&quot;Quantidade&quot;,&quot;ui.uppercase&quot;:&quot;Mai&#250;sculas&quot;,&quot;ui.lowercase&quot;:&quot;Min&#250;sculas&quot;,&quot;ui.digits&quot;:&quot;D&#237;gitos&quot;,&quot;ui.symbols&quot;:&quot;S&#237;mbolos&quot;,&quot;ui.hyphens&quot;:&quot;Hifens&quot;,&quot;ui.length&quot;:&quot;Tamanho&quot;,&quot;ui.entropy&quot;:&quot;Entropia (bits)&quot;,&quot;ui.words&quot;:&quot;Palavras&quot;,&quot;ui.characters&quot;:&quot;Caracteres&quot;,&quot;ui.characters_no_spaces&quot;:&quot;Caracteres (sem espa&#231;os)&quot;,&quot;ui.lines&quot;:&quot;Linhas&quot;,&quot;ui.sentences&quot;:&quot;Frases&quot;,&quot;ui.paragraphs&quot;:&quot;Par&#225;grafos&quot;,&quot;ui.reading_time&quot;:&quot;Tempo de leitura&quot;,&quot;ui.minutes_abbr&quot;:&quot;min&quot;,&quot;ui.upper_case&quot;:&quot;MAI&#218;SCULAS&quot;,&quot;ui.lower_case&quot;:&quot;min&#250;sculas&quot;,&quot;ui.title_case&quot;:&quot;Formato T&#237;tulo&quot;,&quot;ui.sentence_case&quot;:&quot;Formato frase&quot;,&quot;ui.camel_case&quot;:&quot;camelCase&quot;,&quot;ui.pascal_case&quot;:&quot;PascalCase&quot;,&quot;ui.snake_case&quot;:&quot;snake_case&quot;,&quot;ui.kebab_case&quot;:&quot;kebab-case&quot;,&quot;ui.text_a&quot;:&quot;Texto A&quot;,&quot;ui.text_b&quot;:&quot;Texto B&quot;,&quot;ui.compare&quot;:&quot;Comparar&quot;,&quot;ui.added&quot;:&quot;Adicionado&quot;,&quot;ui.removed&quot;:&quot;Removido&quot;,&quot;ui.no_diff&quot;:&quot;Sem diferen&#231;as&quot;,&quot;ui.pattern&quot;:&quot;Padr&#227;o&quot;,&quot;ui.flags&quot;:&quot;Flags&quot;,&quot;ui.test_text&quot;:&quot;Texto de teste&quot;,&quot;ui.matches&quot;:&quot;Correspond&#234;ncias&quot;,&quot;ui.no_matches&quot;:&quot;Nenhuma correspond&#234;ncia&quot;,&quot;ui.group&quot;:&quot;Grupo&quot;,&quot;ui.timestamp&quot;:&quot;Timestamp&quot;,&quot;ui.now&quot;:&quot;Agora&quot;,&quot;ui.local_time&quot;:&quot;Hora local&quot;,&quot;ui.utc_time&quot;:&quot;UTC&quot;,&quot;ui.date_time&quot;:&quot;Data e hora&quot;,&quot;ui.ts_seconds&quot;:&quot;Timestamp (segundos)&quot;,&quot;ui.ts_millis&quot;:&quot;Timestamp (milissegundos)&quot;,&quot;ui.ts_to_date&quot;:&quot;Timestamp para data&quot;,&quot;ui.date_to_ts&quot;:&quot;Data para timestamp&quot;,&quot;ui.pick_color&quot;:&quot;Escolher uma cor&quot;,&quot;ui.qr_text&quot;:&quot;Texto ou link&quot;,&quot;ui.download_svg&quot;:&quot;Baixar SVG&quot;,&quot;ui.too_long&quot;:&quot;Texto muito longo (m&#225;ximo {n} bytes)&quot;,&quot;ui.pct_of&quot;:&quot;X% de Y&quot;,&quot;ui.pct_is&quot;:&quot;X &#233; quantos % de Y&quot;,&quot;ui.pct_change&quot;:&quot;% de varia&#231;&#227;o de X para Y&quot;,&quot;ui.category&quot;:&quot;Categoria&quot;,&quot;ui.cat_length&quot;:&quot;Comprimento&quot;,&quot;ui.cat_weight&quot;:&quot;Peso&quot;,&quot;ui.cat_temperature&quot;:&quot;Temperatura&quot;,&quot;ui.from&quot;:&quot;De&quot;,&quot;ui.to&quot;:&quot;Para&quot;,&quot;ui.value&quot;:&quot;Valor&quot;,&quot;ui.from_zone&quot;:&quot;Fuso hor&#225;rio de origem&quot;,&quot;ui.to_zone&quot;:&quot;Fuso hor&#225;rio de destino&quot;,&quot;ui.start_date&quot;:&quot;Data inicial&quot;,&quot;ui.end_date&quot;:&quot;Data final&quot;,&quot;ui.today&quot;:&quot;Hoje&quot;,&quot;ui.years&quot;:&quot;Anos&quot;,&quot;ui.months&quot;:&quot;Meses&quot;,&quot;ui.days&quot;:&quot;Dias&quot;,&quot;ui.total_days&quot;:&quot;Total de dias&quot;,&quot;ui.delimiter&quot;:&quot;Delimitador&quot;,&quot;ui.first_row_header&quot;:&quot;A primeira linha &#233; o cabe&#231;alho&quot;,&quot;ui.json_a&quot;:&quot;JSON de refer&#234;ncia (ex.: en.json)&quot;,&quot;ui.json_b&quot;:&quot;JSON de tradu&#231;&#227;o&quot;,&quot;ui.check&quot;:&quot;Verificar&quot;,&quot;ui.missing_keys&quot;:&quot;Chaves faltando&quot;,&quot;ui.extra_keys&quot;:&quot;Chaves extras&quot;,&quot;ui.empty_values&quot;:&quot;Valores vazios&quot;,&quot;ui.placeholder_mismatch&quot;:&quot;Vari&#225;veis divergentes&quot;,&quot;ui.all_match&quot;:&quot;Todas as chaves coincidem&quot;}"></div>
+<p class="privline">Privacidade: esta ferramenta funciona no seu navegador. Nada do que voc&#234; digita &#233; enviado ou armazenado.</p>
+<section><h2>Perguntas frequentes</h2>
+<details><summary>O que ele compara?</summary><p>As chaves do arquivo de refer&#234;ncia com as da tradu&#231;&#227;o, incluindo chaves aninhadas escritas como a.b.c.</p></details>
+<details><summary>O que &#233; diverg&#234;ncia de vari&#225;veis?</summary><p>Um valor em que vari&#225;veis como {name}, {{name}} ou %s diferem entre a refer&#234;ncia e a tradu&#231;&#227;o.</p></details>
+<details><summary>Meus arquivos s&#227;o enviados?</summary><p>N&#227;o. Os dois arquivos s&#227;o comparados no seu navegador.</p></details>
+</section>
+<p class="xsell">Salve e reutilize seus prompts de IA com <a href="https://raiden-171.github.io/promptshelf/pt/">PromptShelf</a>. Quer que fa&#231;amos isso por voc&#234;? <a href="https://hamedgx.gumroad.com/">Veja nossos servi&#231;os (Gumroad)</a></p>
+<nav aria-label="Mais ferramentas gr&#225;tis"><h2>Mais ferramentas gr&#225;tis</h2><ul class="more">
+<li><a href="../../pt/json-formatter/">Formatador e validador de JSON</a></li>
+<li><a href="../../pt/base64/">Codificador e decodificador Base64</a></li>
+<li><a href="../../pt/url-encode-decode/">Codificador e decodificador de URL</a></li>
+<li><a href="../../pt/uuid-generator/">Gerador de UUID</a></li>
+<li><a href="../../pt/hash-generator/">Gerador de hash (SHA-1, SHA-256, SHA-512)</a></li>
+<li><a href="../../pt/word-counter/">Contador de palavras e caracteres</a></li>
+<li><a href="../../pt/case-converter/">Conversor de mai&#250;sculas e min&#250;sculas</a></li>
+<li><a href="../../pt/lorem-ipsum/">Gerador de Lorem Ipsum</a></li>
+<li><a href="../../pt/text-diff/">Comparador de textos</a></li>
+<li><a href="../../pt/regex-tester/">Testador de regex</a></li>
+<li><a href="../../pt/timestamp-converter/">Conversor de timestamp Unix</a></li>
+<li><a href="../../pt/color-converter/">Conversor de cores (HEX, RGB, HSL)</a></li>
+<li><a href="../../pt/password-generator/">Gerador de senhas</a></li>
+<li><a href="../../pt/qr-code-generator/">Gerador de QR Code</a></li>
+<li><a href="../../pt/percentage-calculator/">Calculadora de porcentagem</a></li>
+<li><a href="../../pt/unit-converter/">Conversor de unidades</a></li>
+<li><a href="../../pt/time-zone-converter/">Conversor de fuso hor&#225;rio</a></li>
+<li><a href="../../pt/date-calculator/">Calculadora de diferen&#231;a entre datas e idade</a></li>
+<li><a href="../../pt/csv-to-json/">Conversor de CSV para JSON</a></li>
+</ul></nav>
+</main>
+<footer class="wrap foot"><p><a href="../../pt/">In&#237;cio</a> &#183; <a href="../../pt/privacy/">Privacidade</a> &#183; ToolDeck - ferramentas gr&#225;tis, processadas no seu navegador.</p></footer>
+<script src="../../assets/tooldeck.js"></script>
+</body></html>

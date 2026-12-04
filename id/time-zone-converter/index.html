@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Konversi zona waktu - jam antar negara</title>
+<meta name="description" content="Ubah tanggal dan jam dari satu zona waktu ke zona waktu lain, termasuk waktu musim panas. Berjalan di browser." />
+<link rel="canonical" href="https://raiden-171.github.io/tooldeck/id/time-zone-converter/" />
+<link rel="alternate" hreflang="en" href="https://raiden-171.github.io/tooldeck/time-zone-converter/" />
+<link rel="alternate" hreflang="es" href="https://raiden-171.github.io/tooldeck/es/time-zone-converter/" />
+<link rel="alternate" hreflang="pt" href="https://raiden-171.github.io/tooldeck/pt/time-zone-converter/" />
+<link rel="alternate" hreflang="fr" href="https://raiden-171.github.io/tooldeck/fr/time-zone-converter/" />
+<link rel="alternate" hreflang="de" href="https://raiden-171.github.io/tooldeck/de/time-zone-converter/" />
+<link rel="alternate" hreflang="ja" href="https://raiden-171.github.io/tooldeck/ja/time-zone-converter/" />
+<link rel="alternate" hreflang="ko" href="https://raiden-171.github.io/tooldeck/ko/time-zone-converter/" />
+<link rel="alternate" hreflang="zh" href="https://raiden-171.github.io/tooldeck/zh/time-zone-converter/" />
+<link rel="alternate" hreflang="ru" href="https://raiden-171.github.io/tooldeck/ru/time-zone-converter/" />
+<link rel="alternate" hreflang="hi" href="https://raiden-171.github.io/tooldeck/hi/time-zone-converter/" />
+<link rel="alternate" hreflang="ar" href="https://raiden-171.github.io/tooldeck/ar/time-zone-converter/" />
+<link rel="alternate" hreflang="tr" href="https://raiden-171.github.io/tooldeck/tr/time-zone-converter/" />
+<link rel="alternate" hreflang="id" href="https://raiden-171.github.io/tooldeck/id/time-zone-converter/" />
+<link rel="alternate" hreflang="x-default" href="https://raiden-171.github.io/tooldeck/time-zone-converter/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ToolDeck" />
+<meta property="og:title" content="Konversi zona waktu - jam antar negara" />
+<meta property="og:description" content="Ubah tanggal dan jam dari satu zona waktu ke zona waktu lain, termasuk waktu musim panas. Berjalan di browser." />
+<meta property="og:url" content="https://raiden-171.github.io/tooldeck/id/time-zone-converter/" />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta name="twitter:card" content="summary" />
+<link rel="stylesheet" href="../../assets/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Konverter Zona Waktu","description":"Ubah tanggal dan jam dari satu zona waktu ke zona waktu lain, termasuk waktu musim panas. Berjalan di browser.","url":"https://raiden-171.github.io/tooldeck/id/time-zone-converter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"id","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah waktu musim panas ditangani?","acceptedAnswer":{"@type":"Answer","text":"Ya. Konversi memakai basis data zona waktu bawaan browser Anda, yang mencakup aturan waktu musim panas."}},{"@type":"Question","name":"Bagaimana jika jam saya tidak ada atau muncul dua kali?","acceptedAnswer":{"@type":"Answer","text":"Saat pergantian jam, satu jam bisa terlewati atau berulang. Konverter lalu memilih salah satu saat yang mungkin."}},{"@type":"Question","name":"Nama zona waktu apa yang dipakai?","acceptedAnswer":{"@type":"Answer","text":"Nama IANA seperti Europe/Paris atau Asia/Tokyo, sebagaimana disediakan browser Anda."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../id/">ToolDeck</a>
+<nav class="langs" aria-label="Languages">
+<a href="../../time-zone-converter/" hreflang="en" lang="en">English</a>
+<a href="../../es/time-zone-converter/" hreflang="es" lang="es">Espa&#241;ol</a>
+<a href="../../pt/time-zone-converter/" hreflang="pt" lang="pt">Portugu&#234;s</a>
+<a href="../../fr/time-zone-converter/" hreflang="fr" lang="fr">Fran&#231;ais</a>
+<a href="../../de/time-zone-converter/" hreflang="de" lang="de">Deutsch</a>
+<a href="../../ja/time-zone-converter/" hreflang="ja" lang="ja">日本語</a>
+<a href="../../ko/time-zone-converter/" hreflang="ko" lang="ko">한국어</a>
+<a href="../../zh/time-zone-converter/" hreflang="zh" lang="zh">中文</a>
+<a href="../../ru/time-zone-converter/" hreflang="ru" lang="ru">Русский</a>
+<a href="../../hi/time-zone-converter/" hreflang="hi" lang="hi">हिन्दी</a>
+<a href="../../ar/time-zone-converter/" hreflang="ar" lang="ar">العربية</a>
+<a href="../../tr/time-zone-converter/" hreflang="tr" lang="tr">T&#252;rk&#231;e</a>
+<a href="../../id/time-zone-converter/" hreflang="id" lang="id" aria-current="page">Indonesia</a>
+</nav></div></header>
+<main class="wrap">
+<h1>Konverter Zona Waktu</h1><p class="tool-desc">Ubah tanggal dan jam dari satu zona waktu ke zona waktu lain, termasuk waktu musim panas. Berjalan di browser.</p>
+<div id="app" data-tool="time-zone-converter" data-i18n="{&quot;ui.input&quot;:&quot;Input&quot;,&quot;ui.output&quot;:&quot;Output&quot;,&quot;ui.copy&quot;:&quot;Salin&quot;,&quot;ui.copied&quot;:&quot;Tersalin&quot;,&quot;ui.clear&quot;:&quot;Hapus&quot;,&quot;ui.generate&quot;:&quot;Buat&quot;,&quot;ui.convert&quot;:&quot;Konversi&quot;,&quot;ui.result&quot;:&quot;Hasil&quot;,&quot;ui.invalid&quot;:&quot;Tidak valid&quot;,&quot;ui.format&quot;:&quot;Format&quot;,&quot;ui.minify&quot;:&quot;Minify&quot;,&quot;ui.validate&quot;:&quot;Validasi&quot;,&quot;ui.json_valid&quot;:&quot;JSON valid&quot;,&quot;ui.encode&quot;:&quot;Encode&quot;,&quot;ui.decode&quot;:&quot;Decode&quot;,&quot;ui.url_safe&quot;:&quot;URL-safe&quot;,&quot;ui.keep_url&quot;:&quot;Pertahankan karakter URL (: / ? \u0026 =)&quot;,&quot;ui.number&quot;:&quot;Jumlah&quot;,&quot;ui.uppercase&quot;:&quot;Huruf besar&quot;,&quot;ui.lowercase&quot;:&quot;Huruf kecil&quot;,&quot;ui.digits&quot;:&quot;Angka&quot;,&quot;ui.symbols&quot;:&quot;Simbol&quot;,&quot;ui.hyphens&quot;:&quot;Tanda hubung&quot;,&quot;ui.length&quot;:&quot;Panjang&quot;,&quot;ui.entropy&quot;:&quot;Entropi (bit)&quot;,&quot;ui.words&quot;:&quot;Kata&quot;,&quot;ui.characters&quot;:&quot;Karakter&quot;,&quot;ui.characters_no_spaces&quot;:&quot;Karakter (tanpa spasi)&quot;,&quot;ui.lines&quot;:&quot;Baris&quot;,&quot;ui.sentences&quot;:&quot;Kalimat&quot;,&quot;ui.paragraphs&quot;:&quot;Paragraf&quot;,&quot;ui.reading_time&quot;:&quot;Waktu baca&quot;,&quot;ui.minutes_abbr&quot;:&quot;mnt&quot;,&quot;ui.upper_case&quot;:&quot;HURUF BESAR&quot;,&quot;ui.lower_case&quot;:&quot;huruf kecil&quot;,&quot;ui.title_case&quot;:&quot;Huruf Judul&quot;,&quot;ui.sentence_case&quot;:&quot;Huruf kalimat&quot;,&quot;ui.camel_case&quot;:&quot;camelCase&quot;,&quot;ui.pascal_case&quot;:&quot;PascalCase&quot;,&quot;ui.snake_case&quot;:&quot;snake_case&quot;,&quot;ui.kebab_case&quot;:&quot;kebab-case&quot;,&quot;ui.text_a&quot;:&quot;Teks A&quot;,&quot;ui.text_b&quot;:&quot;Teks B&quot;,&quot;ui.compare&quot;:&quot;Bandingkan&quot;,&quot;ui.added&quot;:&quot;Ditambah&quot;,&quot;ui.removed&quot;:&quot;Dihapus&quot;,&quot;ui.no_diff&quot;:&quot;Tidak ada perbedaan&quot;,&quot;ui.pattern&quot;:&quot;Pola&quot;,&quot;ui.flags&quot;:&quot;Flag&quot;,&quot;ui.test_text&quot;:&quot;Teks uji&quot;,&quot;ui.matches&quot;:&quot;Kecocokan&quot;,&quot;ui.no_matches&quot;:&quot;Tidak ada kecocokan&quot;,&quot;ui.group&quot;:&quot;Grup&quot;,&quot;ui.timestamp&quot;:&quot;Timestamp&quot;,&quot;ui.now&quot;:&quot;Sekarang&quot;,&quot;ui.local_time&quot;:&quot;Waktu lokal&quot;,&quot;ui.utc_time&quot;:&quot;UTC&quot;,&quot;ui.date_time&quot;:&quot;Tanggal dan jam&quot;,&quot;ui.ts_seconds&quot;:&quot;Timestamp (detik)&quot;,&quot;ui.ts_millis&quot;:&quot;Timestamp (milidetik)&quot;,&quot;ui.ts_to_date&quot;:&quot;Timestamp ke tanggal&quot;,&quot;ui.date_to_ts&quot;:&quot;Tanggal ke timestamp&quot;,&quot;ui.pick_color&quot;:&quot;Pilih warna&quot;,&quot;ui.qr_text&quot;:&quot;Teks atau tautan&quot;,&quot;ui.download_svg&quot;:&quot;Unduh SVG&quot;,&quot;ui.too_long&quot;:&quot;Teks terlalu panjang (maksimum {n} byte)&quot;,&quot;ui.pct_of&quot;:&quot;X% dari Y&quot;,&quot;ui.pct_is&quot;:&quot;X adalah berapa % dari Y&quot;,&quot;ui.pct_change&quot;:&quot;% perubahan dari X ke Y&quot;,&quot;ui.category&quot;:&quot;Kategori&quot;,&quot;ui.cat_length&quot;:&quot;Panjang&quot;,&quot;ui.cat_weight&quot;:&quot;Berat&quot;,&quot;ui.cat_temperature&quot;:&quot;Suhu&quot;,&quot;ui.from&quot;:&quot;Dari&quot;,&quot;ui.to&quot;:&quot;Ke&quot;,&quot;ui.value&quot;:&quot;Nilai&quot;,&quot;ui.from_zone&quot;:&quot;Zona waktu asal&quot;,&quot;ui.to_zone&quot;:&quot;Zona waktu tujuan&quot;,&quot;ui.start_date&quot;:&quot;Tanggal mulai&quot;,&quot;ui.end_date&quot;:&quot;Tanggal akhir&quot;,&quot;ui.today&quot;:&quot;Hari ini&quot;,&quot;ui.years&quot;:&quot;Tahun&quot;,&quot;ui.months&quot;:&quot;Bulan&quot;,&quot;ui.days&quot;:&quot;Hari&quot;,&quot;ui.total_days&quot;:&quot;Total hari&quot;,&quot;ui.delimiter&quot;:&quot;Pemisah&quot;,&quot;ui.first_row_header&quot;:&quot;Baris pertama adalah header&quot;,&quot;ui.json_a&quot;:&quot;JSON acuan (mis. en.json)&quot;,&quot;ui.json_b&quot;:&quot;JSON terjemahan&quot;,&quot;ui.check&quot;:&quot;Periksa&quot;,&quot;ui.missing_keys&quot;:&quot;Kunci hilang&quot;,&quot;ui.extra_keys&quot;:&quot;Kunci tambahan&quot;,&quot;ui.empty_values&quot;:&quot;Nilai kosong&quot;,&quot;ui.placeholder_mismatch&quot;:&quot;Placeholder tidak cocok&quot;,&quot;ui.all_match&quot;:&quot;Semua kunci cocok&quot;}"></div>
+<p class="privline">Privasi: tool ini berjalan di browser Anda. Apa pun yang Anda masukkan tidak diunggah atau disimpan.</p>
+<section><h2>Pertanyaan umum</h2>
+<details><summary>Apakah waktu musim panas ditangani?</summary><p>Ya. Konversi memakai basis data zona waktu bawaan browser Anda, yang mencakup aturan waktu musim panas.</p></details>
+<details><summary>Bagaimana jika jam saya tidak ada atau muncul dua kali?</summary><p>Saat pergantian jam, satu jam bisa terlewati atau berulang. Konverter lalu memilih salah satu saat yang mungkin.</p></details>
+<details><summary>Nama zona waktu apa yang dipakai?</summary><p>Nama IANA seperti Europe/Paris atau Asia/Tokyo, sebagaimana disediakan browser Anda.</p></details>
+</section>
+<p class="xsell">Simpan dan pakai ulang prompt AI Anda dengan <a href="https://raiden-171.github.io/promptshelf/id/">PromptShelf</a>. Ingin kami yang mengerjakannya? <a href="https://hamedgx.gumroad.com/">Lihat layanan kami (Gumroad)</a></p>
+<nav aria-label="Tools gratis lainnya"><h2>Tools gratis lainnya</h2><ul class="more">
+<li><a href="../../id/json-formatter/">Format dan Validator JSON</a></li>
+<li><a href="../../id/base64/">Encode dan Decode Base64</a></li>
+<li><a href="../../id/url-encode-decode/">Encode dan Decode URL</a></li>
+<li><a href="../../id/uuid-generator/">Generator UUID</a></li>
+<li><a href="../../id/hash-generator/">Generator Hash (SHA-1, SHA-256, SHA-512)</a></li>
+<li><a href="../../id/word-counter/">Penghitung Kata dan Karakter</a></li>
+<li><a href="../../id/case-converter/">Pengubah Huruf Besar Kecil</a></li>
+<li><a href="../../id/lorem-ipsum/">Generator Lorem Ipsum</a></li>
+<li><a href="../../id/text-diff/">Pembanding Teks</a></li>
+<li><a href="../../id/regex-tester/">Penguji Regex</a></li>
+<li><a href="../../id/timestamp-converter/">Konverter Timestamp Unix</a></li>
+<li><a href="../../id/color-converter/">Konverter Warna (HEX, RGB, HSL)</a></li>
+<li><a href="../../id/password-generator/">Generator Password</a></li>
+<li><a href="../../id/qr-code-generator/">Generator Kode QR</a></li>
+<li><a href="../../id/percentage-calculator/">Kalkulator Persen</a></li>
+<li><a href="../../id/unit-converter/">Konverter Satuan</a></li>
+<li><a href="../../id/date-calculator/">Kalkulator Selisih Tanggal dan Usia</a></li>
+<li><a href="../../id/csv-to-json/">Konverter CSV ke JSON</a></li>
+<li><a href="../../id/i18n-key-checker/">Pemeriksa Kunci JSON i18n</a></li>
+</ul></nav>
+</main>
+<footer class="wrap foot"><p><a href="../../id/">Beranda</a> &#183; <a href="../../id/privacy/">Privasi</a> &#183; ToolDeck - tools gratis, diproses di browser Anda.</p></footer>
+<script src="../../assets/tooldeck.js"></script>
+</body></html>

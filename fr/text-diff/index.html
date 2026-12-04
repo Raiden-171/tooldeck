@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Comparer deux textes en ligne - diff&#233;rences</title>
+<meta name="description" content="Comparez deux textes ligne par ligne et voyez les lignes ajout&#233;es et supprim&#233;es en surbrillance. Gratuit, priv&#233;, dans votre navigateur." />
+<link rel="canonical" href="https://raiden-171.github.io/tooldeck/fr/text-diff/" />
+<link rel="alternate" hreflang="en" href="https://raiden-171.github.io/tooldeck/text-diff/" />
+<link rel="alternate" hreflang="es" href="https://raiden-171.github.io/tooldeck/es/text-diff/" />
+<link rel="alternate" hreflang="pt" href="https://raiden-171.github.io/tooldeck/pt/text-diff/" />
+<link rel="alternate" hreflang="fr" href="https://raiden-171.github.io/tooldeck/fr/text-diff/" />
+<link rel="alternate" hreflang="de" href="https://raiden-171.github.io/tooldeck/de/text-diff/" />
+<link rel="alternate" hreflang="ja" href="https://raiden-171.github.io/tooldeck/ja/text-diff/" />
+<link rel="alternate" hreflang="ko" href="https://raiden-171.github.io/tooldeck/ko/text-diff/" />
+<link rel="alternate" hreflang="zh" href="https://raiden-171.github.io/tooldeck/zh/text-diff/" />
+<link rel="alternate" hreflang="ru" href="https://raiden-171.github.io/tooldeck/ru/text-diff/" />
+<link rel="alternate" hreflang="hi" href="https://raiden-171.github.io/tooldeck/hi/text-diff/" />
+<link rel="alternate" hreflang="ar" href="https://raiden-171.github.io/tooldeck/ar/text-diff/" />
+<link rel="alternate" hreflang="tr" href="https://raiden-171.github.io/tooldeck/tr/text-diff/" />
+<link rel="alternate" hreflang="id" href="https://raiden-171.github.io/tooldeck/id/text-diff/" />
+<link rel="alternate" hreflang="x-default" href="https://raiden-171.github.io/tooldeck/text-diff/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ToolDeck" />
+<meta property="og:title" content="Comparer deux textes en ligne - diff&#233;rences" />
+<meta property="og:description" content="Comparez deux textes ligne par ligne et voyez les lignes ajout&#233;es et supprim&#233;es en surbrillance. Gratuit, priv&#233;, dans votre navigateur." />
+<meta property="og:url" content="https://raiden-171.github.io/tooldeck/fr/text-diff/" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary" />
+<link rel="stylesheet" href="../../assets/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Comparateur de textes","description":"Comparez deux textes ligne par ligne et voyez les lignes ajoutées et supprimées en surbrillance. Gratuit, privé, dans votre navigateur.","url":"https://raiden-171.github.io/tooldeck/fr/text-diff/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Comment fonctionne la comparaison ?","acceptedAnswer":{"@type":"Answer","text":"Elle cherche la plus longue suite commune de lignes, puis marque comme supprimées les lignes présentes seulement dans le texte A et comme ajoutées celles présentes seulement dans le texte B."}},{"@type":"Question","name":"Compare-t-il les mots ou les caractères ?","acceptedAnswer":{"@type":"Answer","text":"Il compare des lignes entières. Si un mot change, toute sa ligne apparaît comme supprimée puis ajoutée."}},{"@type":"Question","name":"Y a-t-il une limite de taille ?","acceptedAnswer":{"@type":"Answer","text":"Les entrées très volumineuses sont refusées pour que la page reste fluide ; découpez les textes en parties plus petites."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../fr/">ToolDeck</a>
+<nav class="langs" aria-label="Languages">
+<a href="../../text-diff/" hreflang="en" lang="en">English</a>
+<a href="../../es/text-diff/" hreflang="es" lang="es">Espa&#241;ol</a>
+<a href="../../pt/text-diff/" hreflang="pt" lang="pt">Portugu&#234;s</a>
+<a href="../../fr/text-diff/" hreflang="fr" lang="fr" aria-current="page">Fran&#231;ais</a>
+<a href="../../de/text-diff/" hreflang="de" lang="de">Deutsch</a>
+<a href="../../ja/text-diff/" hreflang="ja" lang="ja">日本語</a>
+<a href="../../ko/text-diff/" hreflang="ko" lang="ko">한국어</a>
+<a href="../../zh/text-diff/" hreflang="zh" lang="zh">中文</a>
+<a href="../../ru/text-diff/" hreflang="ru" lang="ru">Русский</a>
+<a href="../../hi/text-diff/" hreflang="hi" lang="hi">हिन्दी</a>
+<a href="../../ar/text-diff/" hreflang="ar" lang="ar">العربية</a>
+<a href="../../tr/text-diff/" hreflang="tr" lang="tr">T&#252;rk&#231;e</a>
+<a href="../../id/text-diff/" hreflang="id" lang="id">Indonesia</a>
+</nav></div></header>
+<main class="wrap">
+<h1>Comparateur de textes</h1><p class="tool-desc">Comparez deux textes ligne par ligne et voyez les lignes ajout&#233;es et supprim&#233;es en surbrillance. Gratuit, priv&#233;, dans votre navigateur.</p>
+<div id="app" data-tool="text-diff" data-i18n="{&quot;ui.input&quot;:&quot;Entr&#233;e&quot;,&quot;ui.output&quot;:&quot;Sortie&quot;,&quot;ui.copy&quot;:&quot;Copier&quot;,&quot;ui.copied&quot;:&quot;Copi&#233;&quot;,&quot;ui.clear&quot;:&quot;Effacer&quot;,&quot;ui.generate&quot;:&quot;G&#233;n&#233;rer&quot;,&quot;ui.convert&quot;:&quot;Convertir&quot;,&quot;ui.result&quot;:&quot;R&#233;sultat&quot;,&quot;ui.invalid&quot;:&quot;Invalide&quot;,&quot;ui.format&quot;:&quot;Formater&quot;,&quot;ui.minify&quot;:&quot;Minifier&quot;,&quot;ui.validate&quot;:&quot;Valider&quot;,&quot;ui.json_valid&quot;:&quot;JSON valide&quot;,&quot;ui.encode&quot;:&quot;Encoder&quot;,&quot;ui.decode&quot;:&quot;D&#233;coder&quot;,&quot;ui.url_safe&quot;:&quot;Compatible URL&quot;,&quot;ui.keep_url&quot;:&quot;Garder les caract&#232;res d\u0027URL (: / ? \u0026 =)&quot;,&quot;ui.number&quot;:&quot;Nombre&quot;,&quot;ui.uppercase&quot;:&quot;Majuscules&quot;,&quot;ui.lowercase&quot;:&quot;Minuscules&quot;,&quot;ui.digits&quot;:&quot;Chiffres&quot;,&quot;ui.symbols&quot;:&quot;Symboles&quot;,&quot;ui.hyphens&quot;:&quot;Tirets&quot;,&quot;ui.length&quot;:&quot;Longueur&quot;,&quot;ui.entropy&quot;:&quot;Entropie (bits)&quot;,&quot;ui.words&quot;:&quot;Mots&quot;,&quot;ui.characters&quot;:&quot;Caract&#232;res&quot;,&quot;ui.characters_no_spaces&quot;:&quot;Caract&#232;res (sans espaces)&quot;,&quot;ui.lines&quot;:&quot;Lignes&quot;,&quot;ui.sentences&quot;:&quot;Phrases&quot;,&quot;ui.paragraphs&quot;:&quot;Paragraphes&quot;,&quot;ui.reading_time&quot;:&quot;Temps de lecture&quot;,&quot;ui.minutes_abbr&quot;:&quot;min&quot;,&quot;ui.upper_case&quot;:&quot;MAJUSCULES&quot;,&quot;ui.lower_case&quot;:&quot;minuscules&quot;,&quot;ui.title_case&quot;:&quot;Casse de Titre&quot;,&quot;ui.sentence_case&quot;:&quot;Casse de phrase&quot;,&quot;ui.camel_case&quot;:&quot;camelCase&quot;,&quot;ui.pascal_case&quot;:&quot;PascalCase&quot;,&quot;ui.snake_case&quot;:&quot;snake_case&quot;,&quot;ui.kebab_case&quot;:&quot;kebab-case&quot;,&quot;ui.text_a&quot;:&quot;Texte A&quot;,&quot;ui.text_b&quot;:&quot;Texte B&quot;,&quot;ui.compare&quot;:&quot;Comparer&quot;,&quot;ui.added&quot;:&quot;Ajout&#233;&quot;,&quot;ui.removed&quot;:&quot;Supprim&#233;&quot;,&quot;ui.no_diff&quot;:&quot;Aucune diff&#233;rence&quot;,&quot;ui.pattern&quot;:&quot;Motif&quot;,&quot;ui.flags&quot;:&quot;Flags&quot;,&quot;ui.test_text&quot;:&quot;Texte de test&quot;,&quot;ui.matches&quot;:&quot;Correspondances&quot;,&quot;ui.no_matches&quot;:&quot;Aucune correspondance&quot;,&quot;ui.group&quot;:&quot;Groupe&quot;,&quot;ui.timestamp&quot;:&quot;Timestamp&quot;,&quot;ui.now&quot;:&quot;Maintenant&quot;,&quot;ui.local_time&quot;:&quot;Heure locale&quot;,&quot;ui.utc_time&quot;:&quot;UTC&quot;,&quot;ui.date_time&quot;:&quot;Date et heure&quot;,&quot;ui.ts_seconds&quot;:&quot;Timestamp (secondes)&quot;,&quot;ui.ts_millis&quot;:&quot;Timestamp (millisecondes)&quot;,&quot;ui.ts_to_date&quot;:&quot;Timestamp vers date&quot;,&quot;ui.date_to_ts&quot;:&quot;Date vers timestamp&quot;,&quot;ui.pick_color&quot;:&quot;Choisir une couleur&quot;,&quot;ui.qr_text&quot;:&quot;Texte ou lien&quot;,&quot;ui.download_svg&quot;:&quot;T&#233;l&#233;charger SVG&quot;,&quot;ui.too_long&quot;:&quot;Texte trop long (maximum {n} octets)&quot;,&quot;ui.pct_of&quot;:&quot;X % de Y&quot;,&quot;ui.pct_is&quot;:&quot;X repr&#233;sente quel % de Y&quot;,&quot;ui.pct_change&quot;:&quot;% de variation de X &#224; Y&quot;,&quot;ui.category&quot;:&quot;Cat&#233;gorie&quot;,&quot;ui.cat_length&quot;:&quot;Longueur&quot;,&quot;ui.cat_weight&quot;:&quot;Poids&quot;,&quot;ui.cat_temperature&quot;:&quot;Temp&#233;rature&quot;,&quot;ui.from&quot;:&quot;De&quot;,&quot;ui.to&quot;:&quot;Vers&quot;,&quot;ui.value&quot;:&quot;Valeur&quot;,&quot;ui.from_zone&quot;:&quot;Fuseau horaire d\u0027origine&quot;,&quot;ui.to_zone&quot;:&quot;Fuseau horaire cible&quot;,&quot;ui.start_date&quot;:&quot;Date de d&#233;but&quot;,&quot;ui.end_date&quot;:&quot;Date de fin&quot;,&quot;ui.today&quot;:&quot;Aujourd\u0027hui&quot;,&quot;ui.years&quot;:&quot;Ann&#233;es&quot;,&quot;ui.months&quot;:&quot;Mois&quot;,&quot;ui.days&quot;:&quot;Jours&quot;,&quot;ui.total_days&quot;:&quot;Total de jours&quot;,&quot;ui.delimiter&quot;:&quot;S&#233;parateur&quot;,&quot;ui.first_row_header&quot;:&quot;La premi&#232;re ligne est l\u0027en-t&#234;te&quot;,&quot;ui.json_a&quot;:&quot;JSON de r&#233;f&#233;rence (ex. en.json)&quot;,&quot;ui.json_b&quot;:&quot;JSON de traduction&quot;,&quot;ui.check&quot;:&quot;V&#233;rifier&quot;,&quot;ui.missing_keys&quot;:&quot;Cl&#233;s manquantes&quot;,&quot;ui.extra_keys&quot;:&quot;Cl&#233;s en trop&quot;,&quot;ui.empty_values&quot;:&quot;Valeurs vides&quot;,&quot;ui.placeholder_mismatch&quot;:&quot;Variables diff&#233;rentes&quot;,&quot;ui.all_match&quot;:&quot;Toutes les cl&#233;s correspondent&quot;}"></div>
+<p class="privline">Confidentialit&#233; : cet outil fonctionne dans votre navigateur. Rien de ce que vous saisissez n&#39;est envoy&#233; ni conserv&#233;.</p>
+<section><h2>Questions fr&#233;quentes</h2>
+<details><summary>Comment fonctionne la comparaison ?</summary><p>Elle cherche la plus longue suite commune de lignes, puis marque comme supprim&#233;es les lignes pr&#233;sentes seulement dans le texte A et comme ajout&#233;es celles pr&#233;sentes seulement dans le texte B.</p></details>
+<details><summary>Compare-t-il les mots ou les caract&#232;res ?</summary><p>Il compare des lignes enti&#232;res. Si un mot change, toute sa ligne appara&#238;t comme supprim&#233;e puis ajout&#233;e.</p></details>
+<details><summary>Y a-t-il une limite de taille ?</summary><p>Les entr&#233;es tr&#232;s volumineuses sont refus&#233;es pour que la page reste fluide ; d&#233;coupez les textes en parties plus petites.</p></details>
+</section>
+<p class="xsell">Enregistrez et r&#233;utilisez vos prompts IA avec <a href="https://raiden-171.github.io/promptshelf/fr/">PromptShelf</a>. Besoin que ce soit fait pour vous ? <a href="https://hamedgx.gumroad.com/">D&#233;couvrir nos services (Gumroad)</a></p>
+<nav aria-label="Plus d&#39;outils gratuits"><h2>Plus d&#39;outils gratuits</h2><ul class="more">
+<li><a href="../../fr/json-formatter/">Formateur et validateur JSON</a></li>
+<li><a href="../../fr/base64/">Encodeur et d&#233;codeur Base64</a></li>
+<li><a href="../../fr/url-encode-decode/">Encodeur et d&#233;codeur d&#39;URL</a></li>
+<li><a href="../../fr/uuid-generator/">G&#233;n&#233;rateur d&#39;UUID</a></li>
+<li><a href="../../fr/hash-generator/">G&#233;n&#233;rateur de hash (SHA-1, SHA-256, SHA-512)</a></li>
+<li><a href="../../fr/word-counter/">Compteur de mots et de caract&#232;res</a></li>
+<li><a href="../../fr/case-converter/">Convertisseur de casse</a></li>
+<li><a href="../../fr/lorem-ipsum/">G&#233;n&#233;rateur de Lorem Ipsum</a></li>
+<li><a href="../../fr/regex-tester/">Testeur de regex</a></li>
+<li><a href="../../fr/timestamp-converter/">Convertisseur de timestamp Unix</a></li>
+<li><a href="../../fr/color-converter/">Convertisseur de couleurs (HEX, RGB, HSL)</a></li>
+<li><a href="../../fr/password-generator/">G&#233;n&#233;rateur de mot de passe</a></li>
+<li><a href="../../fr/qr-code-generator/">G&#233;n&#233;rateur de QR code</a></li>
+<li><a href="../../fr/percentage-calculator/">Calculateur de pourcentage</a></li>
+<li><a href="../../fr/unit-converter/">Convertisseur d&#39;unit&#233;s</a></li>
+<li><a href="../../fr/time-zone-converter/">Convertisseur de fuseaux horaires</a></li>
+<li><a href="../../fr/date-calculator/">Calculateur d&#39;&#233;cart entre dates et d&#39;&#226;ge</a></li>
+<li><a href="../../fr/csv-to-json/">Convertisseur CSV vers JSON</a></li>
+<li><a href="../../fr/i18n-key-checker/">V&#233;rificateur de cl&#233;s JSON i18n</a></li>
+</ul></nav>
+</main>
+<footer class="wrap foot"><p><a href="../../fr/">Accueil</a> &#183; <a href="../../fr/privacy/">Confidentialit&#233;</a> &#183; ToolDeck - outils gratuits, trait&#233;s dans votre navigateur.</p></footer>
+<script src="../../assets/tooldeck.js"></script>
+</body></html>

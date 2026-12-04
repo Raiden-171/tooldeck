@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://raiden-171.github.io/tooldeck/sitemap.xml
