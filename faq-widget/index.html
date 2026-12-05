@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تجربة مساعد الأسئلة الشائعة</title>
+<style>body{font-family:system-ui,Segoe UI,Tahoma,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.7}</style>
+</head>
+<body>
+<h1>مقهى تجريبي (مثال)</h1>
+<p>هذه صفحة تجريبية لعرض المساعد. البيانات أدناه مثال فقط.</p>
+<script>
+window.FAQ_WIDGET = {
+  title: "عندك سؤال؟", lang: "ar", dir: "rtl", color: "#1F4E79",
+  greeting: "أهلا! اسألني عن مواعيد العمل أو التوصيل أو الأسعار.",
+  fallback: "ما عندي إجابة على هذا السؤال حاليا. تواصل معنا وسنرد عليك.",
+  contactLabel: "تواصل معنا", contactUrl: "#contact",
+  placeholder: "اكتب سؤالك…", send: "إرسال",
+  faqs: [
+    { q: "ما هي مواعيد العمل؟", keywords: ["مواعيد", "دوام", "تفتحون", "ساعات", "متى"], a: "نفتح يوميا من 7 صباحا حتى 11 مساء." },
+    { q: "هل يوجد توصيل؟", keywords: ["توصيل", "توصلون", "ديليفري"], a: "نعم، التوصيل داخل المدينة خلال 45 دقيقة تقريبا." },
+    { q: "كم سعر القهوة؟", keywords: ["سعر", "اسعار", "بكم", "كم"], a: "تبدأ أسعار القهوة من 12 ريالا." },
+    { q: "أين موقعكم؟", keywords: ["موقع", "عنوان", "وين", "مكان"], a: "العنوان مثال: شارع التحلية، الرياض." }
+  ]
+};
+</script>
+<script src="faq-widget.js" defer></script>
+</body>
+</html>
