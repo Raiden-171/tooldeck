@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Translation Placeholder Mismatches: {name}, %s, {{count}}</title>
+<meta name="description" content="Why a renamed or missing placeholder breaks a translated UI, the formats each ecosystem uses, and how to catch mismatches automatically." />
+<link rel="canonical" href="https://raiden-171.github.io/tooldeck/guides/translation-placeholder-mismatch/" />
+<link rel="alternate" hreflang="en" href="https://raiden-171.github.io/tooldeck/guides/translation-placeholder-mismatch/" />
+<link rel="alternate" hreflang="x-default" href="https://raiden-171.github.io/tooldeck/guides/translation-placeholder-mismatch/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="ToolDeck" />
+<meta property="og:title" content="Translation Placeholder Mismatches: {name}, %s, {{count}}" />
+<meta property="og:description" content="Why a renamed or missing placeholder breaks a translated UI, the formats each ecosystem uses, and how to catch mismatches automatically." />
+<meta property="og:url" content="https://raiden-171.github.io/tooldeck/guides/translation-placeholder-mismatch/" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary" />
+<link rel="stylesheet" href="../../assets/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Placeholder mismatches in translations, and how to catch them","description":"Why a renamed or missing placeholder breaks a translated UI, the formats each ecosystem uses, and how to catch mismatches automatically.","inLanguage":"en","url":"https://raiden-171.github.io/tooldeck/guides/translation-placeholder-mismatch/","publisher":{"@type":"Organization","name":"Raiden Labs"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../../">ToolDeck</a></div></header>
+<main class="wrap guide">
+<h1>Placeholder mismatches in translations, and how to catch them</h1>
+<p class="lead">A placeholder is the part of a string that your code fills in at runtime: <code>Hello {name}</code>, <code>%d files</code>, <code>{{count}} items</code>. If a translation renames, drops or changes one, the code still runs, but the user sees a literal <code>{Name}</code>, an empty gap, the wrong number, or in some formats a crash.</p>
+
+<h2>What a mismatch looks like</h2>
+<table>
+<tr><th>Base (en)</th><th>Translation</th><th>Problem</th></tr>
+<tr><td><code>Hello {name}</code></td><td><code>Hallo {Name}</code></td><td>Renamed: the argument <code>Name</code> is never supplied</td></tr>
+<tr><td><code>{{count}} items</code></td><td><code>Artikel</code></td><td>Dropped: the number is missing</td></tr>
+<tr><td><code>%1$s sent %2$d files</code></td><td><code>%1$d ... %2$s</code></td><td>Types swapped</td></tr>
+<tr><td><code>{n, plural, one {# day} other {# days}}</code></td><td><code>{n, plural, one {# يوم}}</code></td><td>ICU plural without <code>other</code>: invalid</td></tr>
+</table>
+<p>In printf-style formats the damage can be worse than a wrong word. In Java and Android, for example, <code>String.format</code> throws <code>IllegalFormatConversionException</code> when <code>%d</code> receives a string.</p>
+
+<h2>Placeholder formats by ecosystem</h2>
+<table>
+<tr><th>Format</th><th>Used by</th></tr>
+<tr><td><code>{name}</code>, ICU <code>{n, plural, ...}</code></td><td>ICU MessageFormat (FormatJS / react-intl, next-intl, Flutter ARB); also the named format of vue-i18n</td></tr>
+<tr><td><code>{{name}}</code></td><td>i18next / react-i18next</td></tr>
+<tr><td><code>%{name}</code></td><td>Ruby on Rails (I18n)</td></tr>
+<tr><td><code>%s</code>, <code>%d</code>, <code>%1$s</code></td><td>Android <code>strings.xml</code>, gettext PO (C, PHP), Java</td></tr>
+<tr><td><code>%@</code>, <code>%lld</code></td><td>iOS / macOS <code>.strings</code></td></tr>
+<tr><td><code>${name}</code></td><td>Template-literal style strings in some JavaScript projects</td></tr>
+</table>
+
+<h2>Rules for translators</h2>
+<ul>
+<li>Copy every placeholder exactly, including its name and case. Only the words around it change.</li>
+<li>Word order may change, which is why numbered forms (<code>%1$s</code>, <code>%2$d</code>) exist.</li>
+<li>In ICU messages, translate the text inside the branches, never the keywords <code>plural</code>, <code>select</code>, <code>one</code> or <code>other</code>. Every <code>plural</code> and <code>select</code> needs an <code>other</code> branch.</li>
+<li>Languages use different plural categories. Arabic uses <code>zero</code>, <code>one</code>, <code>two</code>, <code>few</code>, <code>many</code> and <code>other</code>; Japanese and Chinese use only <code>other</code>.</li>
+</ul>
+
+<h2>Catching mismatches automatically</h2>
+<p>Comparing placeholders by eye does not scale past a few files. Three free options:</p>
+<ul>
+<li><strong>In the browser:</strong> the <a href="../../i18n-key-checker/">i18n key checker</a> compares a base file with a translation and lists placeholder mismatches and broken ICU syntax. Nothing is uploaded.</li>
+<li><strong>In VS Code:</strong> <a href="https://marketplace.visualstudio.com/items?itemName=raiden-171.localeguard">LocaleGuard</a> (also on <a href="https://open-vsx.org/extension/raiden-171/localeguard">Open VSX</a>) flags mismatches in the Problems panel for JSON, YAML, ARB, PO, Android and iOS files, including ICU arguments inside nested plural and select branches. Free and read-only; a USD 12 Pro licence adds quick-fixes. Disclosure: made by the same team as this site.</li>
+<li><strong>In CI:</strong> the free <a href="https://github.com/marketplace/actions/localeguard-i18n-check">LocaleGuard GitHub Action</a> treats a placeholder mismatch as an error and fails the pull request. See the workflow example in <a href="../../guides/find-missing-translation-keys/">How to find missing translation keys</a>.</li>
+</ul>
+</main>
+<footer class="wrap foot"><p><a href="../../">Home</a> &#183; <a href="../../privacy/">Privacy</a> &#183; ToolDeck - free tools, processed in your browser.</p><p class="xlinks"><a href="https://raiden-171.github.io/promptshelf/">PromptShelf</a> &#183; <a href="https://marketplace.visualstudio.com/items?itemName=raiden-171.localeguard" rel="noopener">LocaleGuard</a></p></footer>
+</body></html>

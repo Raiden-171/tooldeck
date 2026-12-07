@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Find Missing Translation Keys in i18n JSON Files | ToolDeck</title>
+<meta name="description" content="Find keys that are in en.json but missing from other locale files: a short Node script, a free browser checker, and checks in VS Code and CI." />
+<link rel="canonical" href="https://raiden-171.github.io/tooldeck/guides/find-missing-translation-keys/" />
+<link rel="alternate" hreflang="en" href="https://raiden-171.github.io/tooldeck/guides/find-missing-translation-keys/" />
+<link rel="alternate" hreflang="x-default" href="https://raiden-171.github.io/tooldeck/guides/find-missing-translation-keys/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="ToolDeck" />
+<meta property="og:title" content="Find Missing Translation Keys in i18n JSON Files" />
+<meta property="og:description" content="Find keys that are in en.json but missing from other locale files: a short Node script, a free browser checker, and checks in VS Code and CI." />
+<meta property="og:url" content="https://raiden-171.github.io/tooldeck/guides/find-missing-translation-keys/" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary" />
+<link rel="stylesheet" href="../../assets/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to find missing translation keys in i18n JSON files","description":"Find keys that are in en.json but missing from other locale files: a short Node script, a free browser checker, and checks in VS Code and CI.","inLanguage":"en","url":"https://raiden-171.github.io/tooldeck/guides/find-missing-translation-keys/","publisher":{"@type":"Organization","name":"Raiden Labs"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../../">ToolDeck</a></div></header>
+<main class="wrap guide">
+<h1>How to find missing translation keys in i18n JSON files</h1>
+<p class="lead">A key that exists in your base file (usually <code>en.json</code>) but not in <code>de.json</code> or <code>ar.json</code> is easy to miss in review. Depending on the library and its fallback settings, users then see the base-language text or the raw key, such as <code>checkout.title</code>. Here are four ways to find those keys, from a one-off script to a check that runs on every pull request.</p>
+
+<h2>1. A 20-line Node script</h2>
+<p>Most i18n libraries for the web (react-i18next, vue-i18n, next-intl and others) store translations as nested JSON. Flatten both files into dotted keys and compare:</p>
+<pre><code>// missing-keys.js - usage: node missing-keys.js locales/en.json locales/de.json [more files]
+const fs = require("fs");
+
+function flatten(obj, prefix = "", out = {}) {
+  for (const [k, v] of Object.entries(obj)) {
+    const key = prefix ? prefix + "." + k : k;
+    if (v &amp;&amp; typeof v === "object" &amp;&amp; !Array.isArray(v)) flatten(v, key, out);
+    else out[key] = v;
+  }
+  return out;
+}
+
+const [baseFile, ...others] = process.argv.slice(2);
+const base = flatten(JSON.parse(fs.readFileSync(baseFile, "utf8")));
+for (const file of others) {
+  const loc = flatten(JSON.parse(fs.readFileSync(file, "utf8")));
+  const missing = Object.keys(base).filter((k) =&gt; !(k in loc));
+  const extra = Object.keys(loc).filter((k) =&gt; !(k in base));
+  console.log(file + ": " + missing.length + " missing, " + extra.length + " extra");
+  for (const k of missing) console.log("  missing: " + k);
+  for (const k of extra) console.log("  extra:   " + k);
+}</code></pre>
+<p>Example output:</p>
+<pre><code>locales/de.json: 1 missing, 1 extra
+  missing: nav.cart
+  extra:   old</code></pre>
+<p>Two things to watch:</p>
+<ul>
+<li><strong>Plural keys differ by language.</strong> With i18next suffixes such as <code>_one</code> and <code>_other</code>, Arabic needs more forms (<code>_zero</code>, <code>_two</code>, <code>_few</code>, <code>_many</code>) and Japanese needs only <code>_other</code>. A plain key diff reports these as extra or missing; review them rather than deleting them.</li>
+<li><strong>Extra keys are usually leftovers</strong> from renamed or removed strings. They do no harm at runtime but make the files harder to maintain.</li>
+</ul>
+
+<h2>2. In the browser, without installing anything</h2>
+<p>Paste the base file and one translation into the free <a href="../../i18n-key-checker/">i18n key checker</a>. It lists missing and extra keys, placeholder mismatches and broken ICU syntax. The files are processed in your browser and are not uploaded.</p>
+
+<h2>3. While you edit, in VS Code</h2>
+<p><a href="https://marketplace.visualstudio.com/items?itemName=raiden-171.localeguard">LocaleGuard</a> (also on <a href="https://open-vsx.org/extension/raiden-171/localeguard">Open VSX</a> for VSCodium, Cursor and Windsurf) checks every locale file in the workspace and lists the problems in the Problems panel. It reads JSON, YAML, ARB, PO, Android <code>strings.xml</code> and iOS <code>.strings</code> files. The free version is read-only. The Pro licence (USD 12, one time) adds a quick-fix that inserts missing keys with the base text marked <code>TODO:</code>. Disclosure: LocaleGuard and this site are made by the same team.</p>
+
+<h2>4. On every pull request, in CI</h2>
+<p>The free <a href="https://github.com/marketplace/actions/localeguard-i18n-check">LocaleGuard GitHub Action</a> runs the same checks without network access and fails the job when a key is missing:</p>
+<pre><code>name: i18n
+on: [pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: raiden-171/localeguard-action@v1
+        with:
+          path: src/locales
+          base-locale: en</code></pre>
+<p>Set <code>fail-on: warning</code> to also fail on extra keys and empty values, or <code>fail-on: never</code> to report only.</p>
+
+<h2>Related</h2>
+<ul>
+<li><a href="../../guides/translation-placeholder-mismatch/">Placeholder mismatches in translations: {name}, %s, {{count}}</a></li>
+<li><a href="../../json-formatter/">JSON formatter and validator</a>, for locale files that no longer parse</li>
+</ul>
+</main>
+<footer class="wrap foot"><p><a href="../../">Home</a> &#183; <a href="../../privacy/">Privacy</a> &#183; ToolDeck - free tools, processed in your browser.</p><p class="xlinks"><a href="https://raiden-171.github.io/promptshelf/">PromptShelf</a> &#183; <a href="https://marketplace.visualstudio.com/items?itemName=raiden-171.localeguard" rel="noopener">LocaleGuard</a></p></footer>
+</body></html>

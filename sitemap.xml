@@ -4290,4 +4290,7 @@
 <xhtml:link rel="alternate" hreflang="tr" href="https://raiden-171.github.io/tooldeck/tr/i18n-key-checker/" />
 <xhtml:link rel="alternate" hreflang="id" href="https://raiden-171.github.io/tooldeck/id/i18n-key-checker/" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://raiden-171.github.io/tooldeck/i18n-key-checker/" /></url>
+<url><loc>https://raiden-171.github.io/tooldeck/guides/find-missing-translation-keys/</loc><xhtml:link rel="alternate" hreflang="en" href="https://raiden-171.github.io/tooldeck/guides/find-missing-translation-keys/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://raiden-171.github.io/tooldeck/guides/find-missing-translation-keys/" /></url>
+<url><loc>https://raiden-171.github.io/tooldeck/ar/guides/hiragana-chart/</loc><xhtml:link rel="alternate" hreflang="ar" href="https://raiden-171.github.io/tooldeck/ar/guides/hiragana-chart/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://raiden-171.github.io/tooldeck/ar/guides/hiragana-chart/" /></url>
+<url><loc>https://raiden-171.github.io/tooldeck/guides/translation-placeholder-mismatch/</loc><xhtml:link rel="alternate" hreflang="en" href="https://raiden-171.github.io/tooldeck/guides/translation-placeholder-mismatch/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://raiden-171.github.io/tooldeck/guides/translation-placeholder-mismatch/" /></url>
 </urlset>
